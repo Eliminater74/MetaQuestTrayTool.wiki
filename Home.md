@@ -2,7 +2,7 @@
 
 Windows tray app for **Quest Link / Air Link + SteamVR OpenXR**. Free, modern OTT-inspired settings — a **new C# app**, not a decompile of ApollyonVR’s Oculus Tray Tool.
 
-**Current public release:** [v1.1.3](https://github.com/Eliminater74/MetaQuestTrayTool/releases/latest)
+**Current public release:** [v1.1.8](https://github.com/Eliminater74/MetaQuestTrayTool/releases/latest)
 
 [Download Setup.exe](https://github.com/Eliminater74/MetaQuestTrayTool/releases/latest) · [GitHub repo](https://github.com/Eliminater74/MetaQuestTrayTool) · [Donate](https://www.paypal.com/donate/?business=X76ZW4RHA6T9C&no_recurring=0&item_name=Eliminater74+builds+Meta+Quest+Tray+Tool+%E2%80%94+free+Quest+Link+%26+SteamVR+tray+settings.+Your+gift+keeps+it+going.&currency_code=USD)
 
@@ -25,10 +25,11 @@ More stills: [[Screenshots-and-Videos]]
 
 ## Start here
 
-1. [[Getting-Started|Install and first launch]]
-2. Set [[Game-Settings-and-Profiles|global defaults + per-game profiles]]
-3. Tune [[Quest-Link]] bitrate / encode, then [[Dash-to-SteamVR]] if you play Steam PCVR over Link
-4. Configure [[HotKeys-Voice-and-Announcements]] **before** you put the headset on
+1. **Pick your pipe** — [[Quest-Link-vs-Steam-Link]] (Quest Link vs the Steam Link app — they are not the same)
+2. [[Getting-Started|Install and first launch]]
+3. Set [[Game-Settings-and-Profiles|global defaults + per-game profiles]]
+4. Tune [[Quest-Link]] bitrate / encode, then [[Dash-to-SteamVR]] if you want SteamVR games **over Link** (full tweaks). Skip this if you only use the Steam Link app.
+5. Configure [[HotKeys-Voice-and-Announcements]] **before** you put the headset on
 
 **SteamVR cannot click an elevated tray menu.** Mid-session control is HotKeys, voice, and automation — not the tray icon.
 
@@ -65,6 +66,7 @@ Installer is **self-contained** (.NET 8 included). Settings live in `%AppData%\M
 ## Wiki map
 
 - [[Getting-Started]]
+- [[Quest-Link-vs-Steam-Link]]
 - [[Shell-and-Tray]]
 - [[Game-Settings-and-Profiles]]
 - [[Quest-Link]]
