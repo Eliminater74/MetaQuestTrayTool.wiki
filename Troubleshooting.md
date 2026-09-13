@@ -20,6 +20,12 @@ DeviceCache and Oculus virtual audio often blip on resume. **v1.1.3** ignores co
 
 Expected when the tray is **elevated**. Use [[HotKeys-Voice-and-Announcements]].
 
+## Exit leaves a hidden helper or the next launch is silent
+
+v1.1.24 fixed the main exit/helper shutdown path. v1.1.25 adds **Advanced → Repair stuck helper** and **Copy diagnostics**. Use Repair if Task Manager shows a leftover **Meta Quest Tray Tool** background process after Exit; it asks the helper to quit first, then terminates only a validated same-exe helper if it is still stuck.
+
+If the problem returns, use **Copy diagnostics** or **Info → Copy system info** and check the `App internals` lines for main PID, helper pipe PID, recorded helper state, same-exe child helpers, and settings/profile paths.
+
 ## OpenXR / OVRService / PreventDashLaunch does nothing
 
 Run **as Administrator**. Use Restart as Administrator or the logon elevation task.
@@ -32,7 +38,9 @@ Run **as Administrator**. Use Restart as Administrator or the logon elevation ta
 
 ## Link bitrate did not change
 
-Reconnect Link or **Restart OVRService**. Confirm you are on Meta Link, not Steam Link/VD.
+Reconnect Link or **Restart OVRService**. Confirm you are on Meta Link, not Steam Link/VD. v1.1.34 preserves existing ODT fixed bitrate and DBRMax values above the old 500 Mbps preset ceiling during startup auto-apply; older builds can overwrite those values if their saved Quest Link baseline is still capped.
+
+**Important limit:** registry read-back proves the value was written or preserved. It does not prove the active headset stream adopted the new bitrate. For that, reconnect Link or restart OVRService, then validate in a real session.
 
 ## Headset ADB not connecting
 
@@ -41,6 +49,20 @@ Developer Mode + USB debugging **or** Wireless Pair. Same Wi‑Fi for wireless. 
 If a **phone** or **TV** keeps disappearing from `adb devices`, **VR headsets only** is on (default). Uncheck it on the Headset page or tray → **Headset (ADB)** to leave other wireless ADB devices connected. Or use **Pause ADB** (until resume / 2 hours) so the watcher fully stops without quitting the tray.
 
 **SideQuest on the headset:** if SideQuest is running in VR, it may open an ADB port (often 5555). Use that LAN IP:port with **Connect** on the Headset page — see [[Headset-ADB]].
+
+## Quest screenshot fails
+
+**Quest Link mirror screenshot** needs an active Meta Quest Link / Air Link stream and Meta's `OculusMirror.exe` under the Meta install folder. If it says Link is not streaming, connect Quest Link / Air Link first and try **Quest Link → Take Quest Link mirror screenshot** again.
+
+**Headset screenshot (ADB)** needs a trusted, ready Quest over ADB. Check Headset status for unauthorized/disconnected/ignored devices, then try **Headset (ADB) → Take headset screenshot (ADB)** again. PNG files save to `%AppData%\MetaQuestTrayTool\screenshots\`; corrupt output is deleted instead of reported as success.
+
+## Recording download fails or finds the wrong file
+
+Use **Stop & download latest recording** after starting a recording from the Headset page or from the Quest UI. The tray waits for a new or changed recording to stabilize before downloading. If the headset has not finalized the file yet, wait a moment and retry; the app should not report success for a stale, empty, or still-growing file.
+
+## Performance sample is missing fields
+
+The 10-second sample only reports fields emitted by the active app, headset firmware, and runtime logs during that window. Run it while a VR app is active. Missing FPS, utilization, or SpaceWarp lines usually means the firmware/app did not log them in that sample, not that the command failed.
 
 ## Meta will not start after Manual-at-boot
 
@@ -61,3 +83,5 @@ Info page or tray: restarts OVRService, re-applies Link + globals + audio. Voice
 ## SmartScreen / unsigned installer
 
 Setup.exe is not Authenticode-signed yet. Windows may warn; that is a known limit until signing budget exists.
+
+The release page also publishes `MetaQuestTrayTool-Setup-<version>.exe.sha256.txt`. The in-app updater uses the GitHub asset metadata and checksum before launching the installer.
